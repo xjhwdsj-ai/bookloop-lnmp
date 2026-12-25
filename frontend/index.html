@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BookLoop 校园好书循环站：把闲置好书交给下一位同学，让知识在校园里继续流动。">
+  <meta name="theme-color" content="#174b3a">
+  <title>BookLoop · 校园好书循环站</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23174b3a'/%3E%3Cpath d='M17 24c8-8 16-5 19 1 4-6 11-7 15-1M15 36c6 6 12 5 16-1 5 7 12 8 18 0' fill='none' stroke='%23f5c65b' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-texture" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="BookLoop 首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="42" height="42">
+          <rect width="48" height="48" rx="15" fill="currentColor"/>
+          <path d="M13 17.5h12c4.4 0 8 3.6 8 8s-3.6 8-8 8h-7" fill="none" stroke="#fffaf0" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="m17 12-4.5 5.5L17 23" fill="none" stroke="#f5c65b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M35 30.5h-5" fill="none" stroke="#f5c65b" stroke-width="3.2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-copy">
+        <strong>Book<span>Loop</span></strong>
+        <small>校园好书循环站</small>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="主导航">
+      <a href="#shelf">今日书架</a>
+      <a href="#how">循环指南</a>
+      <button class="nav-cta js-open-publish" type="button">
+        <span class="nav-cta-plus">＋</span> 发布一本书
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="eyebrow-pulse" aria-hidden="true"></span>
+          <span id="envLabel">正在连接循环书架</span>
+        </div>
+        <h1 id="hero-title">
+          让好书，<br>
+          在校园里<span class="hero-highlight">继续旅行<svg viewBox="0 0 280 22" preserveAspectRatio="none" aria-hidden="true"><path d="M5 15C57 2 136 2 184 9c32 4 66 5 92-2" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg></span>。
+        </h1>
+        <p class="hero-lead">
+          一本读过的书，不该在书架上沉睡。<br>
+          在 BookLoop，用一杯奶茶的价格，遇见下一本让你眼睛发亮的书。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#shelf">去淘一本好书 <span class="btn-arrow">↗</span></a>
+          <button class="btn btn-text js-open-publish" type="button">
+            <span class="btn-text-icon">＋</span> 上架我的闲置
+          </button>
+        </div>
+        <div class="hero-proof" aria-label="书架实时统计">
+          <div class="proof-item">
+            <strong id="statAvailable">—</strong>
+            <span>本好书<br>等待新主人</span>
+          </div>
+          <div class="proof-divider" aria-hidden="true"></div>
+          <div class="proof-item">
+            <strong id="statTotal">—</strong>
+            <span>本好书<br>已经上架</span>
+          </div>
+          <div class="proof-divider" aria-hidden="true"></div>
+          <div class="proof-item proof-item--saved">
+            <strong id="statSaved">—</strong>
+            <span>预计省下的<br>购书预算</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-label="BookLoop 精选循环好书">
+        <div class="art-backdrop" aria-hidden="true">
+          <div class="art-arch"></div>
+          <div class="art-dots"></div>
+          <div class="art-orbit art-orbit--one"></div>
+          <div class="art-orbit art-orbit--two"></div>
+          <svg class="art-spark art-spark--one" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0c1.6 13.4 6.6 18.4 20 20-13.4 1.6-18.4 6.6-20 20C18.4 26.6 13.4 21.6 0 20 13.4 18.4 18.4 13.4 20 0Z" fill="currentColor"/></svg>
+          <svg class="art-spark art-spark--two" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0c1.6 13.4 6.6 18.4 20 20-13.4 1.6-18.4 6.6-20 20C18.4 26.6 13.4 21.6 0 20 13.4 18.4 18.4 13.4 20 0Z" fill="currentColor"/></svg>
+        </div>
+        <div class="hero-book-stack">
+          <article class="hero-book hero-book--gold">
+            <div class="hero-book-top"><span>文学 · 九成新</span><span>No.04</span></div>
+            <div class="hero-book-title">百年<br>孤独</div>
+            <div class="hero-book-foot"><span>加西亚·马尔克斯</span><strong>¥18</strong></div>
+            <span class="hero-book-spine" aria-hidden="true"></span>
+          </article>
+          <article class="hero-book hero-book--ink">
+            <div class="hero-book-top"><span>计算机 · 九成新</span><span>No.01</span></div>
+            <div class="hero-book-title">Python<br>编程</div>
+            <div class="hero-book-subtitle">从入门到实践</div>
+            <div class="hero-book-foot"><span>埃里克·马瑟斯</span><strong>¥38</strong></div>
+            <span class="hero-book-spine" aria-hidden="true"></span>
+          </article>
+          <article class="hero-book hero-book--plum">
+            <div class="hero-book-top"><span>艺术 · 八成新</span><span>No.07</span></div>
+            <div class="hero-book-title">艺术的<br>故事</div>
+            <div class="hero-book-foot"><span>贡布里希</span><strong>¥68</strong></div>
+            <span class="hero-book-spine" aria-hidden="true"></span>
+          </article>
+        </div>
+        <div class="float-card float-card--top">
+          <span class="float-icon float-icon--coral" aria-hidden="true">↗</span>
+          <div><strong><span id="artAvailable">—</span> 本</strong><small>正在等待新主人</small></div>
+        </div>
+        <div class="float-card float-card--bottom">
+          <div class="mini-avatars" aria-hidden="true"><span>林</span><span>苏</span><span>唐</span></div>
+          <div><strong>让闲置流动起来</strong><small>循环价通常只要原价的 3–7 折</small></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="motto-strip" aria-hidden="true">
+      <div class="motto-track">
+        <span>循环一本书</span><i>✳</i><span>认识一个人</span><i>✳</i><span>打开一个新世界</span><i>✳</i><span>循环一本书</span><i>✳</i><span>认识一个人</span><i>✳</i><span>打开一个新世界</span><i>✳</i>
+      </div>
+    </div>
+
+    <section class="shelf" id="shelf" aria-labelledby="shelf-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker"><span>THE SHELF</span> · 今日书架</p>
+          <h2 id="shelf-title">下一本好书，<em>也许就在你手边。</em></h2>
+        </div>
+        <p class="section-note">每一本都被认真读过，<br>现在轮到你把它带往下一位同学。</p>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-box" for="searchInput">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.7" cy="10.7" r="6.7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="searchInput" type="search" placeholder="搜索书名、作者或关键词…" autocomplete="off" maxlength="80" aria-label="搜索图书">
+          <button id="clearSearch" class="clear-search" type="button" aria-label="清空搜索" hidden>×</button>
+        </label>
+        <label class="sort-box" for="sortSelect">
+          <span>排序</span>
+          <select id="sortSelect" aria-label="排序方式">
+            <option value="newest">最近上架</option>
+            <option value="price_asc">循环价从低到高</option>
+            <option value="price_desc">循环价从高到低</option>
+          </select>
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </label>
+      </div>
+
+      <div class="category-row" id="categoryChips" role="group" aria-label="按分类筛选"></div>
+
+      <div class="route-bar" id="routeBar" hidden aria-live="polite"></div>
+
+      <div class="grid-meta">
+        <p><span id="resultCount">正在整理书架…</span><span class="grid-meta-dot">·</span><span id="resultHint">按最新上架排序</span></p>
+        <span class="grid-meta-fresh"><i></i> 书架实时更新</span>
+      </div>
+
+      <div class="book-grid" id="bookGrid" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-mark">?</div>
+        <h3>这一格书架暂时空着</h3>
+        <p>换个关键词，或者成为第一个把它填满的人。</p>
+        <button class="btn btn-primary js-open-publish" type="button">上架一本书 <span class="btn-arrow">↗</span></button>
+      </div>
+    </section>
+
+    <section class="how" id="how" aria-labelledby="how-title">
+      <div class="how-copy">
+        <p class="section-kicker section-kicker--light"><span>HOW IT WORKS</span> · 循环指南</p>
+        <h2 id="how-title">三步，<br>让故事继续。</h2>
+        <p>不需要复杂的交易，也无需讨价还价。<br>BookLoop 只做一件事：让合适的书，遇见合适的人。</p>
+        <button class="btn btn-light js-open-publish" type="button">从我的书架开始 <span class="btn-arrow">↗</span></button>
+      </div>
+      <ol class="how-steps">
+        <li>
+          <span class="how-num">01</span>
+          <div class="how-icon how-icon--yellow" aria-hidden="true">＋</div>
+          <div><h3>上架你的闲置</h3><p>拍下一本书近况，写下书名、成色和你的循环价，花一分钟就能完成。</p></div>
+        </li>
+        <li>
+          <span class="how-num">02</span>
+          <div class="how-icon how-icon--coral" aria-hidden="true">◎</div>
+          <div><h3>在书架上发现</h3><p>按分类、关键词找到心仪的书，点击预订，把这本书暂时放进你的口袋。</p></div>
+        </li>
+        <li>
+          <span class="how-num">03</span>
+          <div class="how-icon how-icon--cream" aria-hidden="true">↗</div>
+          <div><h3>校园里完成传递</h3><p>约个课间在图书馆门口见，一手交书，一手交回一个继续阅读的机会。</p></div>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <strong>Book<span>Loop</span></strong>
+      <p>让每一本好书，都能在校园里再被翻开一次。</p>
+    </div>
+    <div class="footer-meta">
+      <p>25大数据2班 · 课业实践项目</p>
+      <p id="footerEnv">Docker Compose · LNMP</p>
+      <a id="repoLink" href="https://github.com/xjhwdsj-ai/bookloop-lnmp" target="_blank" rel="noopener noreferrer">查看源代码 <span>↗</span></a>
+    </div>
+  </footer>
+
+  <div class="modal" id="publishModal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="publishTitle" tabindex="-1">
+      <button class="modal-close" id="closeModal" type="button" aria-label="关闭发布窗口">×</button>
+      <div class="modal-head">
+        <p class="section-kicker"><span>ADD A BOOK</span> · 上架好书</p>
+        <h2 id="publishTitle">把好书，交到下一位同学手里。</h2>
+        <p>只需要一分钟，让它在校园里开始新的旅程。</p>
+      </div>
+      <form id="publishForm" novalidate>
+        <div class="form-grid">
+          <label class="field field--wide">
+            <span>书名 <i>*</i></span>
+            <input name="title" type="text" placeholder="例如：平凡的世界（全三册）" minlength="2" maxlength="80" required>
+          </label>
+          <label class="field">
+            <span>作者 <i>*</i></span>
+            <input name="author" type="text" placeholder="作者或编者" minlength="2" maxlength="60" required>
+          </label>
+          <label class="field">
+            <span>分类 <i>*</i></span>
+            <span class="select-wrap">
+              <select name="category" required>
+                <option value="">请选择分类</option>
+                <option value="计算机">计算机</option>
+                <option value="文学">文学</option>
+                <option value="社科">社科</option>
+                <option value="艺术">艺术</option>
+                <option value="科普">科普</option>
+                <option value="外语">外语</option>
+              </select>
+            </span>
+          </label>
+          <label class="field">
+            <span>成色 <i>*</i></span>
+            <span class="select-wrap">
+              <select name="condition" required>
+                <option value="九成新">九成新</option>
+                <option value="全新">全新</option>
+                <option value="八成新">八成新</option>
+                <option value="七成新">七成新</option>
+              </select>
+            </span>
+          </label>
+          <label class="field">
+            <span>你的昵称 <i>*</i></span>
+            <input name="owner_name" type="text" placeholder="例如：林同学" minlength="2" maxlength="20" required>
+          </label>
+          <label class="field">
+            <span>循环价（元）<i>*</i></span>
+            <div class="price-input"><b>¥</b><input name="price" type="number" inputmode="decimal" placeholder="0.00" min="0" max="9999.99" step="0.01" required></div>
+          </label>
+          <label class="field">
+            <span>原价（元，选填）</span>
+            <div class="price-input"><b>¥</b><input name="original_price" type="number" inputmode="decimal" placeholder="例如：59.00" min="0" max="9999.99" step="0.01"></div>
+          </label>
+          <label class="field">
+            <span>所在校区 <i>*</i></span>
+            <span class="select-wrap">
+              <select name="campus" required>
+                <option value="中心校区">中心校区</option>
+                <option value="东校区">东校区</option>
+                <option value="西校区">西校区</option>
+                <option value="北校区">北校区</option>
+              </select>
+            </span>
+          </label>
+          <label class="field field--wide">
+            <span>图书介绍 <i>*</i></span>
+            <textarea name="description" rows="3" placeholder="书况如何？有没有笔记？为什么推荐它？" minlength="4" maxlength="300" required></textarea>
+            <small class="field-count"><span id="descCount">0</span>/300</small>
+          </label>
+        </div>
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <div class="form-actions">
+          <button class="btn btn-text" id="cancelPublish" type="button">再想想</button>
+          <button class="btn btn-primary btn-submit" id="submitPublish" type="submit"><span class="submit-label">确认上架</span> <span class="btn-arrow">↗</span></button>
+        </div>
+        <p class="form-footnote">发布即表示你愿意在校园内线下完成这本书的传递。当前为教学演示环境，请勿填写真实联系方式。</p>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span class="toast-icon" id="toastIcon">✓</span>
+    <span id="toastText"></span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
